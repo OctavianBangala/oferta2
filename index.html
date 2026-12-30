@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ofertă rapidă – Pădurea Verde</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#184a34">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ofertă PDV">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0f1d17);--card:light-dark(#fff,#16281f);--ink:light-dark(#18231d,#ece7db);--mut:light-dark(#5f6b63,#a7b2aa);--line:light-dark(#e2ddd1,#284234);--g:#184a34;--gold:#c9a24e;--gl:#e7ce96;--acc:light-dark(#184a34,#e7ce96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding-bottom:env(safe-area-inset-bottom);background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+section.box h2{font-size:22px;margin-bottom:12px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px}
+.btn{background:var(--g);color:#fff}.btn.alt{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}.btn.gold{background:var(--gold);color:#132a1f}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--g);color:#f4efe2;position:relative;overflow:hidden}
+header .bg{position:absolute;inset:0;background:url(deluxe-1.jpg) center/cover;opacity:.32}
+header .in{position:relative;max-width:760px;margin:0 auto;padding:calc(26px + env(safe-area-inset-top)) 16px 22px;display:flex;gap:16px;align-items:center}
+header img{width:118px;flex:none}
+header h1{font-size:34px}
+header p{margin:6px 0 0;color:#e7ce96}
+</style>
+<header><div class="bg"></div><div class="in"><img src="logo.png" alt="Pensiunea Pădurea Verde"><div><h1>Ofertă rapidă</h1><p>Alege perioada și camerele. Mesajul pentru client se scrie singur.</p></div></div></header>
+
+<main class="wrap">
+
+<section class="box" id="sPer">
+<h2>Perioada</h2>
+<div class="row">
+<div><label for="din">Sosire</label><input type="date" id="din"></div>
+<div><label for="dout">Plecare</label><input type="date" id="dout"></div>
+<div><label for="pers">Persoane</label><input type="number" id="pers" min="1" max="60" value="2" inputmode="numeric"></div>
+</div>
+<div style="margin-top:12px"><label for="cli">Telefonul clientului (WhatsApp)</label><input id="cli" type="tel" inputmode="tel" placeholder="de exemplu 0722 123 456" autocomplete="off"></div>
+<div style="margin-top:12px"><label for="mode">Tip ofertă</label><select id="mode"></select></div>
+<p class="note" id="perInfo" style="margin:10px 0 0"></p>
+</section>
+
+<style>
+.rooms{display:grid;gap:12px}
+.rc{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-areas:'i t' 'i s';gap:6px 12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px;background:var(--bg)}
+.rc.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.rc img{grid-area:i;width:104px;height:100%;min-height:96px;object-fit:cover;border-radius:10px;display:block}
+.rc h3{font-size:17px}
+.rc .d{font-size:13px;color:var(--mut)}
+.rc .p{font-size:14px;font-weight:600;color:var(--acc);margin-top:2px}
+.rc>div:not(.st){grid-area:t}.st{grid-area:s;display:flex;align-items:center;gap:6px;justify-self:end}
+.st button{width:44px;padding:0;font-size:22px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.st b{width:22px;text-align:center;font-size:18px}
+.rc.na{opacity:.45}
+</style>
+<section class="box" id="sRooms">
+<h2>Camere</h2>
+<div class="rooms" id="rooms"></div>
+</section>
+
+<style>
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--g);color:#f4efe2;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.tot span{font-size:14px;color:#e7ce96}.tot b{font-family:Lora,serif;font-size:30px}
+.big{width:100%;min-height:60px;font-size:19px;border-radius:14px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:14px;font-weight:600}
+.flash{font-size:15px;color:var(--acc);min-height:22px;margin-top:10px;font-weight:600}
+#after{display:none;margin-top:14px}
+#after.on{display:block}
+#after .note{display:block;margin-top:8px}
+details.more{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+details.more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--acc)}
+#msg{min-height:280px;line-height:1.45;resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.acts>*{flex:1 1 160px}
+#card{width:100%;max-width:300px;border-radius:10px;display:block;margin:8px auto 6px;box-shadow:0 6px 24px rgba(0,0,0,.18);background:#fff}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+.ph figure{margin:0;position:relative}
+.ph img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block}
+.ph figcaption{font-size:12px;color:var(--mut);margin-top:3px}
+.ph button{position:absolute;right:6px;top:6px;min-height:36px;padding:0 10px;font-size:13px;background:rgba(15,29,23,.78);color:#fff}
+</style>
+<section class="box" id="sSend">
+<h2>Trimite oferta</h2>
+<div class="tot"><span id="totL">Total</span><b id="tot">–</b></div>
+<button class="btn gold big" id="bPdf">Trimite oferta pe WhatsApp</button>
+<div class="flash" id="flash" role="status"></div>
+<div id="after">
+<a class="btn big" id="bWa" href="https://wa.me/" target="_blank" rel="noopener" style="background:#1f8f4e;color:#fff">Trimite și mesajul text</a>
+<span class="note" id="afterNote">Dacă textul nu a apărut lângă PDF, apasă aici: se deschide conversația cu clientul, cu mesajul deja scris.</span>
+</div>
+<span class="note" id="pdfInfo">Se deschide meniul de trimitere al telefonului: alege WhatsApp, apoi clientul. PDF-ul cu oferta și pozele pleacă împreună cu mesajul.</span>
+
+<details class="more"><summary>Vezi sau modifică mesajul</summary>
+<textarea id="msg" aria-label="Mesajul pentru client"></textarea>
+<div class="acts"><button class="btn alt" id="bCopy">Copiază mesajul</button><button class="btn alt" id="bRegen">Rescrie mesajul</button></div>
+</details>
+<details class="more"><summary>Vezi prima pagină a PDF-ului</summary>
+<canvas id="card" width="1240" height="1754" aria-label="Prima pagină a ofertei PDF"></canvas>
+</details>
+<details class="more"><summary>Poze separate</summary>
+<p class="note" style="margin:0">Ține apăsat pe o poză ca s-o salvezi sau s-o copiezi, ori apasă „Salvează”.</p>
+<div class="ph" id="photos"></div>
+<div class="acts"><button class="btn alt" id="bAll">Salvează toate pozele</button></div>
+</details>
+</section>
+
+<style>
+details.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 18px;margin:16px 0 40px}
+details.box>summary{font-family:Lora,serif;font-size:20px;font-weight:600;padding:16px 0;cursor:pointer;min-height:44px}
+.set h3{font-size:17px;margin:18px 0 8px}
+.trow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 92px;gap:8px;align-items:end;margin-bottom:8px}
+.pk{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.pk .row{margin-bottom:8px}
+.del{background:transparent;color:#b3412e;border:1px solid currentColor}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+</style>
+<details class="box set" id="sSet">
+<summary>Setări: prețuri, sezoane și pachete</summary>
+<p class="note" style="margin-top:0">Prețurile pornesc de la lista din site (12 octombrie). Verifică-le și corectează-le aici, apoi apasă „Salvează setările”.</p>
+<h3>Tipuri de camere și preț de bază (lei / cameră / noapte)</h3>
+<div id="setTypes"></div>
+<h3>Tarife de sezon</h3>
+<p class="note">În nopțile din interval se folosește prețul de sezon. Câmpurile goale păstrează prețul de bază.</p>
+<div id="setSeasons"></div>
+<button class="btn alt" id="addSeason" style="margin-bottom:8px">Adaugă tarif de sezon</button>
+<h3>Pachete (Revelion, Crăciun etc.)</h3>
+<p class="note">Lasă goale prețurile tipurilor care nu intră în pachet.</p>
+<div id="setPacks"></div>
+<button class="btn alt" id="addPack">Adaugă pachet</button>
+<h3>Texte</h3>
+<div style="margin-bottom:8px"><label for="cPhone">Telefon</label><input id="cPhone"></div>
+<div style="margin-bottom:8px"><label for="cLink">Link către pagina cu camere (opțional, apare în mesaj)</label><input id="cLink" type="url" placeholder="https://..."></div>
+<div style="margin-bottom:8px"><label for="cIncl">Ce include cazarea (apare în mesaj, opțional)</label><input id="cIncl" placeholder="de exemplu: acces la living și bucătărie, parcare"></div>
+<div style="margin-bottom:8px"><label for="cEnd">Încheierea mesajului</label><textarea id="cEnd" style="min-height:90px"></textarea></div>
+<div class="acts" style="margin-bottom:18px">
+<button class="btn" id="bSave">Salvează setările</button>
+<button class="btn del" id="bReset">Revino la valorile inițiale</button>
+</div>
+<p class="note" id="saveInfo" style="margin:0 0 12px"></p>
+<h3>Aceleași prețuri pe toate telefoanele</h3>
+<p class="note">Setările se salvează pe telefonul pe care le modifici. Ca să le pui și pe alt telefon: apasă „Copiază setările”, trimite textul pe WhatsApp, iar pe celălalt telefon lipește-l mai jos și apasă „Încarcă setările”.</p>
+<div class="acts" style="margin-bottom:10px"><button class="btn alt" id="bExp">Copiază setările</button></div>
+<label for="imp">Setări primite</label><textarea id="imp" style="min-height:80px" placeholder="Lipește aici textul primit"></textarea>
+<div class="acts" style="margin-bottom:18px"><button class="btn alt" id="bImp">Încarcă setările</button></div>
+</details>
+
+</main>
+
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PH = t => { const n = t === 'economy' ? 3 : 4; return Array.from({length:n}, (_, i) => `${t}-${i+1}.jpg`); };
+
+const DEFAULTS = {
+  v: 1,
+  types: [
+    {id:'dubla',   name:'Cameră dublă',            desc:'2 persoane · 16 m²',                         cap:2, count:5, price:260},
+    {id:'deluxe',  name:'Cameră dublă Deluxe',     desc:'2 persoane · 18 m²',                         cap:2, count:2, price:360},
+    {id:'tripla',  name:'Cameră triplă',           desc:'3 persoane · 18 m²',                         cap:3, count:4, price:320},
+    {id:'studio',  name:'Studio',                  desc:'până la 3 persoane · 24 m²',                 cap:3, count:1, price:450},
+    {id:'apta',    name:'Apartament cu 2 camere',  desc:'până la 4 persoane · mansardă, fără balcon', cap:4, count:1, price:380},
+    {id:'aptb',    name:'Apartament cu 2 camere ', desc:'până la 4 persoane · etajul 2',              cap:4, count:1, price:400},
+    {id:'economy', name:'Cameră dublă Economy',    desc:'2 persoane · mansardă',                      cap:2, count:1, price:250}
+  ],
+  seasons: [],
+  packs: [
+    {id:'rev', name:'Pachet Revelion', nights:3, unit:'room', incl:'mic dejun, cină și masa festivă de Revelion', prices:{dubla:3600, tripla:4000}},
+    {id:'cra', name:'Pachet Crăciun',  nights:3, unit:'person', incl:'mic dejun, cină și masa de Crăciun', prices:{dubla:1500, deluxe:1500, tripla:1500, studio:1500, apta:1500, aptb:1500, economy:1500}}
+  ],
+  phone:'0743 533 078',
+  incl:'',
+  link:'',
+  end:'Vă trimit atașat oferta în PDF, cu pozele camerelor. Pentru rezervare ne puteți răspunde aici sau ne puteți suna la {telefon}.\nVă așteptăm cu drag! 🌲\nPensiunea Pădurea Verde, Moieciu de Sus'
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+let cfg = clone(DEFAULTS);
+const OLD_END = 'Vă trimit mai jos câteva poze cu camerele.';
+const fixEnd = () => { if (cfg.end && cfg.end.startsWith(OLD_END)) cfg.end = cfg.end.replace(OLD_END, 'Vă trimit atașat oferta în PDF, cu pozele camerelor.'); };
+try { const s = localStorage.getItem('pv-offer-cfg'); if (s) cfg = Object.assign(clone(DEFAULTS), JSON.parse(s)); } catch (e) {}
+fixEnd();
+
+// state of the current offer
+const today = new Date(); today.setHours(0,0,0,0);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse = s => { if (!s) return null; const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+let st = {cli:'', din: iso(today), dout: iso(new Date(today.getFullYear(), today.getMonth(), today.getDate()+2)), pers: 2, mode:'cazare', qty:{}, edited:false, msg:''};
+
+const LUNI = ['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+const fd = d => `${d.getDate()} ${LUNI[d.getMonth()]}${d.getFullYear() !== (parse(st.dout)||d).getFullYear() || d.getFullYear() !== today.getFullYear() ? ' ' + d.getFullYear() : ''}`;
+const lei = n => Math.round(n).toLocaleString('ro-RO') + ' lei';
+const nopti = n => n === 1 ? '1 noapte' : `${n} nopți`;
+const typeById = id => cfg.types.find(t => t.id === id);
+
+function nights() { const a = parse(st.din), b = parse(st.dout); if (!a || !b) return 0; return Math.max(0, Math.round((b - a) / 864e5)); }
+function nightPrice(t, d) {
+  for (const s of cfg.seasons) {
+    const a = parse(s.from), b = parse(s.to);
+    if (a && b && d >= a && d <= b && s.prices && s.prices[t.id] > 0) return {p:+s.prices[t.id], s:s.name};
+  }
+  return {p:+t.price, s:null};
+}
+function calc() {
+  const n = nights(), lines = []; let total = 0; const pk = cfg.packs.find(p => p.id === st.mode);
+  for (const t of cfg.types) {
+    const q = st.qty[t.id] || 0; if (!q) continue;
+    if (pk) {
+      const pr = +(pk.prices||{})[t.id] || 0; if (!pr) { lines.push({t, q, na:true}); continue; }
+      const each = pk.unit === 'person' ? null : pr;
+      lines.push({t, q, pk, pr, sub: pk.unit === 'room' ? pr*q : 0}); total += pk.unit === 'room' ? pr*q : 0;
+    } else {
+      const per = []; const a = parse(st.din);
+      for (let i = 0; i < n; i++) per.push(nightPrice(t, new Date(a.getFullYear(), a.getMonth(), a.getDate()+i)));
+      const sum = per.reduce((s, x) => s + x.p, 0);
+      const uniq = [...new Set(per.map(x => x.p))]; const seas = [...new Set(per.map(x => x.s).filter(Boolean))];
+      lines.push({t, q, per, sum, uniq, seas, sub: sum*q}); total += sum*q;
+    }
+  }
+  if (pk && pk.unit === 'person') { const p0 = lines.find(l => l.pr); total = p0 ? p0.pr * (+st.pers||0) : 0; }
+  return {n, lines, total, pk};
+}
+
+function buildMsg() {
+  const c = calc(), a = parse(st.din), b = parse(st.dout), L = [];
+  L.push('Bună ziua! 😊 Vă mulțumim pentru interesul acordat Pensiunii Pădurea Verde.');
+  L.push('');
+  const per = a && b && c.n ? `Pentru perioada ${fd(a)} – ${fd(b)} (${nopti(c.n)})` : 'Pentru perioada dorită';
+  L.push(`${per}${st.pers ? `, pentru ${st.pers} ${+st.pers === 1 ? 'persoană' : 'persoane'}` : ''}, vă propunem:`);
+  L.push('');
+  if (c.pk) {
+    L.push(`🎉 ${c.pk.name} – ${nopti(+c.pk.nights)}`);
+    if (c.pk.incl) L.push(`Include ${c.pk.incl}.`);
+    L.push('');
+  }
+  const valid = c.lines.filter(l => !l.na);
+  if (!valid.length) L.push('(alege cel puțin o cameră)');
+  for (const l of valid) {
+    const t = l.t, qn = l.q > 1 ? `${l.q} × ` : '';
+    L.push(`🛏️ ${qn}${t.name.trim()} (${t.desc})`);
+    if (c.pk) {
+      if (c.pk.unit === 'room') L.push(`   ${lei(l.pr)} / cameră pentru tot pachetul${l.q > 1 ? ` → ${lei(l.sub)}` : ''}`);
+    } else if (l.uniq.length === 1) {
+      L.push(`   ${lei(l.uniq[0])} / noapte × ${nopti(c.n)} = ${lei(l.sum)}${l.q > 1 ? ` / cameră → ${lei(l.sub)}` : ''}`);
+    } else {
+      L.push(`   ${nopti(c.n)}: ${lei(l.sum)}${l.q > 1 ? ` / cameră → ${lei(l.sub)}` : ''} (tarif de sezon: ${l.seas.join(', ')})`);
+    }
+    L.push('');
+  }
+  if (c.pk && c.pk.unit === 'person') {
+    const p0 = valid[0];
+    if (p0) L.push(`Prețul pachetului: ${lei(p0.pr)} / persoană × ${st.pers} ${+st.pers === 1 ? 'persoană' : 'persoane'}`);
+    L.push('');
+  }
+  if (valid.length) L.push(`💰 Total: ${lei(c.total)}`);
+  if (!c.pk && valid.length) L.push('Prețurile sunt pe cameră, pe noapte.');
+  if (!c.pk && cfg.incl) L.push(`Cazarea include ${cfg.incl}.`);
+  L.push('');
+  if (cfg.link && /^https:\/\//.test(cfg.link)) { L.push(`📸 Poze cu toate camerele: ${cfg.link}`); L.push(''); }
+  L.push((cfg.end || '').replace('{telefon}', cfg.phone || ''));
+  return L.join('\n');
+}
+
+function renderModes() {
+  $('mode').innerHTML = `<option value="cazare">Cazare (preț pe noapte)</option>` + cfg.packs.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.nights)} nopți, ${p.unit === 'person' ? 'pe persoană' : 'pe cameră'})</option>`).join('');
+  if (st.mode !== 'cazare' && !cfg.packs.find(p => p.id === st.mode)) st.mode = 'cazare';
+  $('mode').value = st.mode;
+}
+function renderRooms() {
+  const c = calc();
+  $('rooms').innerHTML = cfg.types.map(t => {
+    const q = st.qty[t.id] || 0;
+    let price;
+    if (c.pk) { const pr = +(c.pk.prices||{})[t.id] || 0; price = pr ? `${lei(pr)} / ${c.pk.unit === 'person' ? 'persoană' : 'cameră'} · pachet` : 'nu intră în pachet'; }
+    else { const l = c.lines.find(x => x.t.id === t.id); const p = nightPrice(t, parse(st.din) || today); price = l && l.uniq.length > 1 ? `${lei(l.sum)} pentru ${nopti(c.n)} (sezon)` : `${lei(p.p)} / noapte${p.s ? ' · ' + esc(p.s) : ''}`; }
+    const na = c.pk && !(+(c.pk.prices||{})[t.id]);
+    return `<div class="rc${q ? ' on' : ''}${na ? ' na' : ''}"><img src="${PH(t.id)[0]}" alt=""><div><h3>${esc(t.name)}</h3><div class="d">${esc(t.desc)} · max ${esc(t.count)}</div><div class="p">${price}</div></div>
+    <div class="st"><button data-m="${esc(t.id)}" aria-label="Mai puțin ${esc(t.name)}">−</button><b>${q}</b><button data-p="${esc(t.id)}" aria-label="Mai mult ${esc(t.name)}"${na ? ' disabled' : ''}>+</button></div></div>`;
+  }).join('');
+}
+function renderPhotos() {
+  const sel = cfg.types.filter(t => st.qty[t.id]);
+  $('photos').innerHTML = sel.length ? sel.map(t => PH(t.id).map((src, i) => `<figure><img src="${src}" alt="${esc(t.name)}"><figcaption>${esc(t.name)} · ${i+1}</figcaption><button data-save="${src}" data-name="${esc(t.name.trim())} ${i+1}">Salvează</button></figure>`).join('')).join('') : '<p class="note">Alege o cameră ca să vezi pozele.</p>';
+}
+function info() {
+  const n = nights(), c = calc(); let s = n ? `${nopti(n)}` : 'Alege datele de sosire și plecare.';
+  if (c.pk && n && n !== +c.pk.nights) s += ` · atenție: pachetul este pentru ${nopti(+c.pk.nights)}`;
+  const cap = cfg.types.reduce((a, t) => a + (st.qty[t.id]||0) * t.cap, 0);
+  if (cap && st.pers && cap < +st.pers) s += ` · camerele alese au loc pentru ${cap} persoane`;
+  $('perInfo').textContent = s;
+}
+function refresh(keepMsg) {
+  $('after')?.classList.remove('on');
+  if (typeof schedulePdf === 'function') schedulePdf();
+  renderRooms(); renderPhotos(); info();
+  const c = calc(); $('tot').textContent = c.lines.some(l => !l.na) ? lei(c.total) : '–';
+  $('totL').textContent = c.pk ? `Total · ${c.pk.name}` : `Total · ${nopti(c.n)}`;
+  if (!st.edited && !keepMsg) { st.msg = buildMsg(); $('msg').value = st.msg; }
+  waLink();
+  drawCard(); snap();
+}
+
+function waNum() {
+  let d = (st.cli || '').replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('0')) d = '40' + d.slice(1);
+  return d.length >= 9 ? d : '';
+}
+function waLink() { const n = waNum(); $('bWa').href = 'https://wa.me/' + n + '?text=' + encodeURIComponent($('msg').value); $('bWa').textContent = n ? 'Deschide WhatsApp cu clientul' : 'Deschide WhatsApp (alegi contactul)'; }
+// ---- offer image
+const IMG = {}; const img = src => IMG[src] || (IMG[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }));
+let drawN = 0;
+const PW = 1240, PHt = 1754, GRN = '#184a34', GLD = '#e7ce96', CRM = '#f6f3ec', INK = '#1d2a22', MUT = '#5f6b63';
+function cover(x, im, dx, dy, dw, dh, r) {
+  x.save(); x.beginPath(); if (r) x.roundRect(dx, dy, dw, dh, r); else x.rect(dx, dy, dw, dh); x.clip();
+  if (im) { const s = Math.max(dw / im.width, dh / im.height); x.drawImage(im, dx + (dw - im.width*s)/2, dy + (dh - im.height*s)/2, im.width*s, im.height*s); }
+  else { x.fillStyle = '#ddd'; x.fillRect(dx, dy, dw, dh); }
+  x.restore();
+}
+function fit(x, txt, font, size, maxW) { let f = size; do { x.font = font.replace('{}', f); f -= 2; } while (x.measureText(txt).width > maxW && f > 14); return txt; }
+async function fonts() { try { await Promise.all(['600 60px Lora', 'italic 500 30px Lora', '500 30px Inter', '600 30px Inter', '400 30px Inter'].map(f => document.fonts.load(f))); } catch (e) {} }
+function footer(x) {
+  x.fillStyle = GRN; x.fillRect(0, PHt - 110, PW, 110);
+  x.fillStyle = GLD; x.font = '500 28px Inter'; x.textAlign = 'center';
+  x.fillText(`Rezervări: ${cfg.phone || ''}  ·  Instagram @pensiunea.padureaverde  ·  Moieciu de Sus, Brașov`, PW/2, PHt - 48);
+  x.textAlign = 'left';
+}
+async function drawPage1(cv) {
+  const x = cv.getContext('2d'), c = calc(), sel = cfg.types.filter(t => st.qty[t.id]), a = parse(st.din), b = parse(st.dout);
+  const ph = await img(sel.length ? PH(sel[0].id)[0] : 'deluxe-1.jpg'), lg = await img('logo.png');
+  x.fillStyle = CRM; x.fillRect(0, 0, PW, PHt);
+  cover(x, ph, 0, 0, PW, 620);
+  let g = x.createLinearGradient(0, 0, 0, 620); g.addColorStop(0, 'rgba(12,30,24,.6)'); g.addColorStop(.4, 'rgba(12,30,24,0)'); g.addColorStop(1, 'rgba(12,30,24,.15)');
+  x.fillStyle = g; x.fillRect(0, 0, PW, 620);
+  if (lg) { const w = 280; x.drawImage(lg, 70, 56, w, lg.height * w / lg.width); }
+  x.fillStyle = GRN; x.fillRect(0, 620, PW, 230);
+  x.fillStyle = '#f4efe2'; fit(x, c.pk ? c.pk.name : 'Oferta dumneavoastră', '600 {}px Lora', 72, PW - 140); x.fillText(c.pk ? c.pk.name : 'Oferta dumneavoastră', 70, 715);
+  x.fillStyle = GLD; x.font = '500 34px Inter';
+  x.fillText(a && b && c.n ? `${fd(a)} – ${fd(b)}  ·  ${nopti(c.n)}  ·  ${st.pers} ${+st.pers === 1 ? 'persoană' : 'persoane'}` : 'Alege perioada', 70, 780);
+  let y = 920;
+  if (c.pk && c.pk.incl) { x.fillStyle = GRN; x.font = 'italic 500 34px Lora'; x.fillText(`Pachetul include ${c.pk.incl}.`, 70, y); y += 70; }
+  const rows = c.lines.filter(l => !l.na);
+  for (const l of rows.slice(0, 7)) {
+    x.fillStyle = GRN; fit(x, '', '600 {}px Lora', 40, 1); x.font = '600 40px Lora';
+    const nm = `${l.q > 1 ? l.q + ' × ' : ''}${l.t.name.trim()}`; fit(x, nm, '600 {}px Lora', 40, 760); x.fillText(nm, 70, y);
+    x.textAlign = 'right'; x.fillStyle = INK; x.font = '600 38px Inter';
+    x.fillText(c.pk && c.pk.unit === 'person' ? `${lei(l.pr)} / pers.` : lei(l.sub), PW - 70, y); x.textAlign = 'left';
+    y += 44; x.fillStyle = MUT; x.font = '400 28px Inter';
+    let det = l.t.desc;
+    if (c.pk && c.pk.unit === 'room') det += `  ·  ${lei(l.pr)} / cameră, tot pachetul`;
+    else if (!c.pk) det += l.uniq.length === 1 ? `  ·  ${lei(l.uniq[0])} / noapte × ${nopti(c.n)}` : `  ·  ${nopti(c.n)}, tarif de sezon`;
+    fit(x, det, '400 {}px Inter', 28, PW - 140); x.fillText(det, 70, y);
+    y += 30; x.strokeStyle = '#ddd5c4'; x.lineWidth = 2; x.beginPath(); x.moveTo(70, y); x.lineTo(PW - 70, y); x.stroke(); y += 62;
+  }
+  if (!rows.length) { x.fillStyle = MUT; x.font = '400 34px Inter'; x.fillText('Alege camerele în aplicație.', 70, y); y += 80; }
+  y = Math.max(y, 1250); y = Math.min(y, PHt - 110 - 260);
+  x.fillStyle = GRN; x.beginPath(); x.roundRect(70, y, PW - 140, 190, 24); x.fill();
+  x.fillStyle = GLD; x.font = '500 32px Inter'; x.fillText(c.pk && c.pk.unit === 'person' ? `Total pentru ${st.pers} ${+st.pers === 1 ? 'persoană' : 'persoane'}` : 'Total', 110, y + 64);
+  x.fillStyle = '#fff'; x.font = '600 80px Lora'; x.fillText(rows.length ? lei(c.total) : '–', 110, y + 152);
+  x.textAlign = 'right'; x.fillStyle = '#f4efe2'; x.font = '400 28px Inter';
+  const nt = c.pk ? `${c.pk.name}, ${nopti(+c.pk.nights)}` : 'prețuri pe cameră, pe noapte';
+  x.fillText(nt, PW - 110, y + 64); x.textAlign = 'left';
+  if (!c.pk && cfg.incl) { x.fillStyle = MUT; x.font = '400 28px Inter'; x.fillText(`Cazarea include ${cfg.incl}.`, 70, y + 250); }
+  footer(x);
+}
+async function drawRoomPage(cv, t, l, c) {
+  const x = cv.getContext('2d'), ps = await Promise.all(PH(t.id).map(img));
+  x.fillStyle = CRM; x.fillRect(0, 0, PW, PHt);
+  x.fillStyle = GRN; x.fillRect(0, 0, PW, 250);
+  x.fillStyle = '#f4efe2'; const nm = `${l.q > 1 ? l.q + ' × ' : ''}${t.name.trim()}`; fit(x, nm, '600 {}px Lora', 66, PW - 140); x.fillText(nm, 70, 110);
+  x.fillStyle = GLD; x.font = '500 32px Inter'; x.fillText(t.desc, 70, 165);
+  let pr = '';
+  if (c.pk) pr = c.pk.unit === 'room' ? `${lei(l.pr)} / cameră · ${c.pk.name}` : `${lei(l.pr)} / persoană · ${c.pk.name}`;
+  else pr = l.uniq.length === 1 ? `${lei(l.uniq[0])} / noapte  ·  ${nopti(c.n)}: ${lei(l.sum)}` : `${nopti(c.n)}: ${lei(l.sum)} (tarif de sezon)`;
+  x.fillStyle = '#f4efe2'; x.font = '400 30px Inter'; x.fillText(pr, 70, 215);
+  cover(x, ps[0], 70, 300, PW - 140, 760, 22);
+  const rest = ps.slice(1), gap = 24, w = (PW - 140 - gap * (rest.length - 1)) / Math.max(1, rest.length);
+  rest.forEach((im, i) => cover(x, im, 70 + i * (w + gap), 1090, w, 440, 18));
+  footer(x);
+}
+async function drawCard() {
+  const my = ++drawN; await fonts(); if (my !== drawN) return;
+  const tmp = document.createElement('canvas'); tmp.width = PW; tmp.height = PHt;
+  await drawPage1(tmp); if (my !== drawN) return;
+  $('card').getContext('2d').drawImage(tmp, 0, 0);
+}
+async function jpeg(cv) { const b = await new Promise(r => cv.toBlob(r, 'image/jpeg', .86)); return new Uint8Array(await b.arrayBuffer()); }
+function makePdf(pages) {   // pages: [{w,h,data:Uint8Array jpeg}]
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const put = p => { const u = typeof p === 'string' ? enc.encode(p) : p; parts.push(u); len += u.length; };
+  const obj = (n, body, stream) => { offs[n] = len; put(`${n} 0 obj\n${body}\n`); if (stream) { put('stream\n'); put(stream); put('\nendstream\n'); } put('endobj\n'); };
+  put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const n = pages.length, kids = pages.map((_, i) => `${3 + i*3} 0 R`).join(' ');
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, `<< /Type /Pages /Kids [${kids}] /Count ${n} >>`);
+  pages.forEach((p, i) => {
+    const po = 3 + i*3, co = po + 1, io = po + 2, cs = enc.encode('q 595.28 0 0 841.89 0 0 cm /Im0 Do Q');
+    obj(po, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${io} 0 R >> >> /Contents ${co} 0 R >>`);
+    obj(co, `<< /Length ${cs.length} >>`, cs);
+    obj(io, `<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.data.length} >>`, p.data);
+  });
+  const total = 3 + n*3, xref = len;
+  let t = `xref\n0 ${total}\n0000000000 65535 f \n`;
+  for (let i = 1; i < total; i++) t += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+  put(t + `trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts, {type: 'application/pdf'});
+}
+async function buildPdf() {
+  await fonts(); const c = calc(), pages = [];
+  const cv = document.createElement('canvas'); cv.width = PW; cv.height = PHt;
+  await drawPage1(cv); pages.push({w: PW, h: PHt, data: await jpeg(cv)});
+  for (const l of c.lines.filter(l => !l.na)) { await drawRoomPage(cv, l.t, l, c); pages.push({w: PW, h: PHt, data: await jpeg(cv)}); }
+  return makePdf(pages);
+}
+
+// ---- downloads / clipboard
+const CAN_SHARE = (() => { try { return !!(navigator.canShare && navigator.canShare({files: [new File([new Blob(['x'], {type: 'application/pdf'})], 'x.pdf', {type: 'application/pdf'})]})); } catch (e) { return false; } })();
+if (!CAN_SHARE) $('pdfInfo').textContent = 'Pe acest dispozitiv PDF-ul se descarcă, apoi îl atașezi în WhatsApp (📎 → Document).';
+const flash = t => { $('flash').textContent = t; clearTimeout(flash.t); flash.t = setTimeout(() => $('flash').textContent = '', 4000); };
+const toBlob = cv => new Promise(r => cv.toBlob(r, 'image/jpeg', .9));
+async function save(name, blob) {
+  const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 30000); return true;
+}
+$('bCopy').onclick = async () => { try { await navigator.clipboard.writeText($('msg').value); flash('Mesajul a fost copiat. Lipește-l în conversația cu clientul.'); } catch (e) { $('msg').select(); flash('Copierea automată nu merge aici: textul e selectat, apasă Copy.'); } };
+// PDF is prepared in the background so the share sheet opens right on the tap
+let PDF = null, PDFKEY = '', pdfTimer = 0, pdfBusy = null;
+const pdfKey = () => JSON.stringify([st.din, st.dout, st.pers, st.mode, st.qty, cfg]);
+const pdfName = () => { const a = parse(st.din), b = parse(st.dout); return 'oferta-padurea-verde' + (a && b ? `-${a.getDate()}-${a.getMonth()+1}-${b.getDate()}-${b.getMonth()+1}` : '') + '.pdf'; };
+async function prepPdf() {
+  const k = pdfKey(); if (PDF && PDFKEY === k) return PDF;
+  if (!calc().lines.some(l => !l.na)) return null;
+  const blob = await buildPdf(); if (pdfKey() !== k) return null;
+  PDF = new File([blob], pdfName(), {type: 'application/pdf'}); PDFKEY = k; return PDF;
+}
+function schedulePdf() { clearTimeout(pdfTimer); pdfTimer = setTimeout(() => { pdfBusy = prepPdf().catch(() => null); }, 700); }
+$('bPdf').onclick = async () => {
+  if (!calc().lines.some(l => !l.na)) { flash('Alege întâi cel puțin o cameră.'); return; }
+  waLink(); const text = $('msg').value;
+  if (PDF && PDFKEY === pdfKey() && CAN_SHARE) {
+    try { await navigator.share({files: [PDF], text}); flash('✓ Oferta a fost trimisă.'); $('after').classList.add('on'); }
+    catch (e) { if (e.name !== 'AbortError') { flash('Trimiterea nu a mers. Încearcă din nou.'); } $('after').classList.add('on'); }
+    return;
+  }
+  $('bPdf').disabled = true; $('bPdf').textContent = 'Se pregătește oferta…';
+  let f = null; try { f = await prepPdf(); } catch (e) {}
+  $('bPdf').disabled = false; $('bPdf').textContent = 'Trimite oferta pe WhatsApp';
+  if (!f) { flash('Nu am putut crea PDF-ul. Încearcă din nou.'); return; }
+  if (CAN_SHARE) {
+    try { await navigator.share({files: [f], text}); flash('✓ Oferta a fost trimisă.'); }
+    catch (e) { if (e.name === 'NotAllowedError') flash('Oferta e gata. Apasă încă o dată „Trimite oferta pe WhatsApp”.'); else if (e.name !== 'AbortError') flash('Trimiterea nu a mers. Încearcă din nou.'); }
+  } else { save(f.name, f); flash('✓ PDF-ul a fost descărcat. Trimite mesajul, apoi atașează PDF-ul.'); }
+  $('after').classList.add('on');
+};
+$('photos').addEventListener('click', async e => {
+  const bt = e.target.closest('button[data-save]'); if (!bt) return;
+  const b = await (await fetch(bt.dataset.save)).blob();
+  if (await save(bt.dataset.name.replace(/\s+/g, '-').toLowerCase() + '.jpg', b)) flash('Poza a fost salvată.');
+});
+$('bAll').onclick = async () => {
+  const sel = cfg.types.filter(t => st.qty[t.id]); let n = 0;
+  for (const t of sel) for (const [i, src] of PH(t.id).entries()) { const b = await (await fetch(src)).blob(); if (!(await save(`${t.name.trim().replace(/\s+/g,'-').toLowerCase()}-${i+1}.jpg`, b))) { flash(`Am salvat ${n} poze.`); return; } n++; }
+  flash(n ? `Am salvat ${n} poze.` : 'Alege întâi camerele.');
+};
+
+// ---- inputs
+$('din').value = st.din; $('dout').value = st.dout; $('pers').value = st.pers;
+$('din').addEventListener('change', () => { st.din = $('din').value; const a = parse(st.din), b = parse(st.dout); if (a && (!b || b <= a)) { const pk = cfg.packs.find(p => p.id === st.mode); st.dout = iso(new Date(a.getFullYear(), a.getMonth(), a.getDate() + (pk ? +pk.nights : 2))); $('dout').value = st.dout; } st.edited = false; refresh(); });
+$('dout').addEventListener('change', () => { st.dout = $('dout').value; st.edited = false; refresh(); });
+$('cli').addEventListener('input', () => { st.cli = $('cli').value; waLink(); snap(); });
+$('pers').addEventListener('input', () => { st.pers = Math.max(1, +$('pers').value || 1); st.edited = false; refresh(); });
+$('mode').addEventListener('change', () => { st.mode = $('mode').value; const pk = cfg.packs.find(p => p.id === st.mode); const a = parse(st.din); if (pk && a) { st.dout = iso(new Date(a.getFullYear(), a.getMonth(), a.getDate() + (+pk.nights))); $('dout').value = st.dout; } st.edited = false; refresh(); });
+$('rooms').addEventListener('click', e => {
+  const p = e.target.closest('button[data-p]'), m = e.target.closest('button[data-m]'); if (!p && !m) return;
+  const id = (p || m).dataset.p || (p || m).dataset.m, t = typeById(id), q = st.qty[id] || 0;
+  st.qty[id] = p ? Math.min(+t.count || 9, q + 1) : Math.max(0, q - 1); st.edited = false; refresh();
+});
+$('msg').addEventListener('input', () => { st.edited = true; st.msg = $('msg').value; waLink(); snap(); });
+$('bRegen').onclick = () => { st.edited = false; refresh(); flash('Mesajul a fost rescris după alegerile de mai sus.'); };
+
+// ---- settings UI
+function renderSettings() {
+  $('setTypes').innerHTML = cfg.types.map((t, i) => `<div class="trow"><div><label for="tn${i}">Nume</label><input id="tn${i}" data-t="${i}" data-k="name" value="${esc(t.name.trim())}"></div><div><label for="td${i}">Descriere</label><input id="td${i}" data-t="${i}" data-k="desc" value="${esc(t.desc)}"></div><div><label for="tp${i}">Lei</label><input id="tp${i}" type="number" inputmode="numeric" data-t="${i}" data-k="price" value="${esc(t.price)}"></div></div>`).join('');
+  const priceGrid = (obj, pre, k) => `<div class="prices">${cfg.types.map(t => `<div><label for="${pre}${t.id}">${esc(t.name.trim())}</label><input id="${pre}${t.id}" type="number" inputmode="numeric" data-${k}="${esc(t.id)}" value="${obj && obj[t.id] ? esc(obj[t.id]) : ''}"></div>`).join('')}</div>`;
+  $('setSeasons').innerHTML = cfg.seasons.map((s, i) => `<div class="pk" data-si="${i}"><div class="row"><div><label for="sn${i}">Nume</label><input id="sn${i}" data-s="name" value="${esc(s.name)}"></div><div><label for="sf${i}">De la (prima noapte)</label><input id="sf${i}" type="date" data-s="from" value="${esc(s.from)}"></div><div><label for="st${i}">Până la (ultima noapte)</label><input id="st${i}" type="date" data-s="to" value="${esc(s.to)}"></div></div>${priceGrid(s.prices, 'sp' + i + '-', 'sp')}<button class="btn del" data-dels="${i}" style="margin-top:8px">Șterge</button></div>`).join('') || '<p class="note">Niciun tarif de sezon.</p>';
+  $('setPacks').innerHTML = cfg.packs.map((p, i) => `<div class="pk" data-pi="${i}"><div class="row"><div><label for="pn${i}">Nume</label><input id="pn${i}" data-pk="name" value="${esc(p.name)}"></div><div><label for="pnn${i}">Nopți</label><input id="pnn${i}" type="number" inputmode="numeric" data-pk="nights" value="${esc(p.nights)}"></div><div><label for="pu${i}">Preț</label><select id="pu${i}" data-pk="unit"><option value="room"${p.unit === 'room' ? ' selected' : ''}>pe cameră (tot pachetul)</option><option value="person"${p.unit === 'person' ? ' selected' : ''}>pe persoană (tot pachetul)</option></select></div></div><div style="margin-bottom:8px"><label for="pi${i}">Include</label><input id="pi${i}" data-pk="incl" value="${esc(p.incl)}"></div>${priceGrid(p.prices, 'pp' + i + '-', 'pp')}<button class="btn del" data-delp="${i}" style="margin-top:8px">Șterge</button></div>`).join('');
+  $('cPhone').value = cfg.phone; $('cLink').value = cfg.link || ''; $('cIncl').value = cfg.incl; $('cEnd').value = cfg.end;
+}
+function readSettings() {
+  document.querySelectorAll('#setTypes [data-t]').forEach(e => { const t = cfg.types[+e.dataset.t]; t[e.dataset.k] = e.dataset.k === 'price' ? (+e.value || 0) : e.value; });
+  document.querySelectorAll('#setSeasons .pk').forEach(d => { const s = cfg.seasons[+d.dataset.si]; d.querySelectorAll('[data-s]').forEach(e => s[e.dataset.s] = e.value); s.prices = {}; d.querySelectorAll('[data-sp]').forEach(e => { if (+e.value > 0) s.prices[e.dataset.sp] = +e.value; }); });
+  document.querySelectorAll('#setPacks .pk').forEach(d => { const p = cfg.packs[+d.dataset.pi]; d.querySelectorAll('[data-pk]').forEach(e => p[e.dataset.pk] = e.dataset.pk === 'nights' ? (+e.value || 1) : e.value); p.prices = {}; d.querySelectorAll('[data-pp]').forEach(e => { if (+e.value > 0) p.prices[e.dataset.pp] = +e.value; }); });
+  cfg.phone = $('cPhone').value; cfg.link = $('cLink').value.trim(); cfg.incl = $('cIncl').value; cfg.end = $('cEnd').value;
+}
+$('addSeason').onclick = () => { readSettings(); cfg.seasons.push({name:'Sezon', from:'', to:'', prices:{}}); renderSettings(); };
+$('addPack').onclick = () => { readSettings(); cfg.packs.push({id:'p' + Date.now(), name:'Pachet nou', nights:2, unit:'room', incl:'', prices:{}}); renderSettings(); };
+$('sSet').addEventListener('click', e => {
+  const s = e.target.closest('[data-dels]'), p = e.target.closest('[data-delp]'); if (!s && !p) return;
+  readSettings(); if (s) cfg.seasons.splice(+s.dataset.dels, 1); else cfg.packs.splice(+p.dataset.delp, 1); renderSettings();
+});
+
+async function persist() {
+  try { localStorage.setItem('pv-offer-cfg', JSON.stringify(cfg)); return 'Setările au fost salvate pe acest telefon.'; } catch (e) { return 'Setările nu au putut fi salvate pe acest telefon.'; }
+}
+$('bExp').onclick = async () => { readSettings(); const t = 'PDV-SETARI:' + btoa(unescape(encodeURIComponent(JSON.stringify(cfg)))); try { await navigator.clipboard.writeText(t); $('saveInfo').textContent = 'Setările au fost copiate. Trimite-le pe celălalt telefon.'; } catch (e) { $('imp').value = t; $('imp').select(); $('saveInfo').textContent = 'Copiază textul selectat din câmpul de mai jos.'; } };
+$('bImp').onclick = async () => {
+  try { const t = $('imp').value.trim().replace(/^PDV-SETARI:/, ''); const c = JSON.parse(decodeURIComponent(escape(atob(t)))); if (!c.types) throw 0; cfg = Object.assign(clone(DEFAULTS), c); fixEnd(); renderSettings(); renderModes(); st.edited = false; refresh(); $('imp').value = ''; $('saveInfo').textContent = await persist(); }
+  catch (e) { $('saveInfo').textContent = 'Textul lipit nu e valid. Copiază din nou setările de pe celălalt telefon.'; }
+};
+$('bSave').onclick = async () => { readSettings(); renderModes(); st.edited = false; refresh(); $('saveInfo').textContent = 'Se salvează…'; $('saveInfo').textContent = await persist(); };
+$('bReset').onclick = async () => {
+  if ($('bReset').dataset.sure !== '1') { $('bReset').dataset.sure = '1'; $('bReset').textContent = 'Apasă din nou ca să confirmi'; setTimeout(() => { $('bReset').dataset.sure = ''; $('bReset').textContent = 'Revino la valorile inițiale'; }, 4000); return; }
+  cfg = clone(DEFAULTS); renderSettings(); renderModes(); st.edited = false; refresh(); $('saveInfo').textContent = await persist();
+  $('bReset').dataset.sure = ''; $('bReset').textContent = 'Revino la valorile inițiale';
+};
+
+// ---- keep the offer in progress if the app is closed and reopened
+function snap() { try { sessionStorage.setItem('pv-offer-st', JSON.stringify(st)); } catch (e) {} }
+function start(d) {
+  if (d && d.st) { st = Object.assign(st, d.st); $('din').value = st.din; $('dout').value = st.dout; $('pers').value = st.pers; $('cli').value = st.cli || ''; }
+  renderSettings(); renderModes(); refresh(st.edited);
+  if (st.edited) { $('msg').value = st.msg; waLink(); }
+}
+let saved = null; try { saved = JSON.parse(sessionStorage.getItem('pv-offer-st') || 'null'); } catch (e) {}
+start(saved ? {st: saved} : {});
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
